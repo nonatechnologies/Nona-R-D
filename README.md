@@ -40,7 +40,7 @@ The view and page IDs in these files point at the live Notion objects; a rebuild
 
 ### Set in the Notion app, not here
 
-- A template default of "Today" for Date.
+- Experiment as the default template for new entries, and a template default of "Today" for Date.
 - Notion AI autofill for Result, if wanted (property settings in the Notion app; the API cannot turn it on).
 
 ## Scripts (`scripts/`)

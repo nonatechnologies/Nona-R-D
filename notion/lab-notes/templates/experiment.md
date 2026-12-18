@@ -1,15 +1,22 @@
 <!-- Template: Experiment | Entry Name placeholder: "Experiment" | icon: icons/science_gray | page 43a1045f-3817-81b0-bb5b-f42cb22b4275 (was the Test result template) -->
-> Name this entry Project_Date_Code_Keyword (Suggested name shows it). Name check turns green when the name matches Projects, Date, Experiment codes and Keywords. Tick Entry type for each section you use, add keywords for future searches, and keep Status and Result up to date while the experiment runs.
+<!-- Main headings are collapsible toggle headings (Notion markdown <toggle heading="h2">). Empty bullets inside a toggle need the <ul><li></li></ul> form or Notion drops them. -->
+<!-- Default template: set in the Notion app (arrow next to New, ... next to Experiment, Set as default, All views). The API cannot set it. -->
+> Name this entry Project\_Date\_Code\_Keyword (Suggested name shows it). Name check turns green when the name matches Projects, Date, Experiment codes and Keywords. Tick Entry type for each section you use, add keywords for future searches, and keep Status and Result up to date while the experiment runs.
 
-## Pretest
+<toggle heading="h2">
+Pretest
 
 ### Objective
 
-- 
+<ul>
+<li></li>
+</ul>
 
 ### Test plan
 
-- 
+<ul>
+<li></li>
+</ul>
 
 ### Setup and conditions
 
@@ -28,9 +35,13 @@
 
 ### Expected outcome
 
-- 
+<ul>
+<li></li>
+</ul>
+</toggle>
 
-## In-operando
+<toggle heading="h2">
+In-operando
 
 ### Readings log
 
@@ -40,19 +51,29 @@
 
 ### Changes made during operation
 
-- 
+<ul>
+<li></li>
+</ul>
+</toggle>
 
-## Observations
+<toggle heading="h2">
+Observations
 
 Add one line per observation, starting with the date and time.
 
-- 
+<ul>
+<li></li>
+</ul>
+</toggle>
 
-## Post-mortem
+<toggle heading="h2">
+Post-mortem
 
 ### Module or part inspected
 
-- 
+<ul>
+<li></li>
+</ul>
 
 ### Run history
 
@@ -61,39 +82,63 @@ Add one line per observation, starting with the date and time.
 
 ### What happened
 
-- 
+<ul>
+<li></li>
+</ul>
 
 ### Inspection findings
 
-- 
+<ul>
+<li></li>
+</ul>
 
 ### Root cause
 
-- 
+<ul>
+<li></li>
+</ul>
+</toggle>
 
-## Test result
+<toggle heading="h2">
+Test result
 
 ### What was tested
 
-- 
+<ul>
+<li></li>
+</ul>
 
 ### Results
 
-- 
+<ul>
+<li></li>
+</ul>
 
 ### Conclusions
 
-- 
+<ul>
+<li></li>
+</ul>
 
 ### My suggestions and next steps
 
-- 
+<ul>
+<li></li>
+</ul>
+
 - [ ] 
+</toggle>
 
-## Lab notes
+<toggle heading="h2">
+Lab notes
 
-- 
+<ul>
+<li></li>
+</ul>
+</toggle>
 
-## Files, images and links
+<toggle heading="h2">
+Files, images and links
 
 Drop images, PDFs, data files or links here (type /image, /file or paste a link).
+</toggle>
