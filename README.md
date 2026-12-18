@@ -17,7 +17,6 @@ It was built on 2026-12-18 through the Notion MCP connector (Claude Code). The f
 | `page-layout.json` | Which fields are pinned at the top of each entry |
 | `views.json` | The six views (Timeline, Live experiments, By status, By project, Calendar, My notes) |
 | `templates/experiment.md` | The Experiment template: Pretest, In-operando, Observations, Post-mortem, Test result, Lab notes, Files |
-| `templates/` (other files) | The earlier one-type templates, still in Notion until they are removed |
 | `hub-page.md` | Text of the Lab Notes hub page |
 
 ### Fields
