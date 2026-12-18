@@ -4,7 +4,7 @@ Tools and setup records for Nona R&D lab work.
 
 ## Notion Lab Notes (`notion/lab-notes/`)
 
-A lab note system in the Notion **Lab note** teamspace, modelled on the Test result entry of the Work Log app.
+A lab note system in the Notion **Lab note** teamspace, first modelled on the Test result entry of the Work Log app. Each experiment is one live entry, created when the experiment starts and updated until it ends, named `Project_Date_Code_Keyword` (Date as YYYYMMDD, spaces as hyphens).
 
 - Hub page: https://app.notion.com/p/43a1045f381781089d90cb3b66f4212f
 - Database (Lab Note Entries): https://app.notion.com/p/43a1045f381781f1bab2cee9192f7168
@@ -13,15 +13,20 @@ It was built on 2026-12-18 through the Notion MCP connector (Claude Code). The f
 
 | File | What it is |
 | --- | --- |
-| `schema.sql` | Database fields, in the DDL the Notion MCP tools take (create, then the later additions) |
+| `schema.sql` | Database fields and the two name formulas, in the DDL the Notion MCP tools take, step by step |
 | `page-layout.json` | Which fields are pinned at the top of each entry |
-| `views.json` | The six views (Timeline, Open items, By project, By result, Calendar, My notes) |
-| `templates/*.md` | Body of each entry template: Test result, Observation, Pretest, Post-mortem, In-operando |
+| `views.json` | The six views (Timeline, Live experiments, By status, By project, Calendar, My notes) |
+| `templates/experiment.md` | The Experiment template: Pretest, In-operando, Observations, Post-mortem, Test result, Lab notes, Files |
+| `templates/` (other files) | The earlier one-type templates, still in Notion until they are removed |
 | `hub-page.md` | Text of the Lab Notes hub page |
 
 ### Fields
 
-Title, Entry type, Date, Projects (multi), Tags (multi), Status, Priority, Due date, Result (pass, fail, mixed, inconclusive), Experiment codes, Author, Reminder, Attachments, Links, Entry ID (LABNOTE-n), Created.
+Entry Name (title), Name check and Suggested name (formulas), Entry type (multi: Lab note, Pretest, In-operando, Observation, Post-mortem, Test result), Projects (multi), Date, Experiment codes, Keywords (multi), Status (Planned, On-going, Paused, Completed, Cancelled), Author (automatic, created by), Result (short summary text), Outcome (pass, fail, mixed, inconclusive), Priority, Due date, Reminder, Attachments, Links, Entry ID (LABNOTE-n), Created, Last updated.
+
+### Name check
+
+`Suggested name` builds `Project_Date_Code_Keyword` from the first selected project, the start date, the first experiment code and the first keyword. `Name check` splits the typed Entry Name on `_` and shows OK in green only when the four parts match a selected project, the Date, one of the Experiment codes and one of the Keywords (not case sensitive); otherwise it says in red which part is wrong.
 
 ### Rebuilding
 
@@ -29,14 +34,15 @@ With the Notion MCP connector, in order:
 
 1. Create the hub page in the teamspace with `hub-page.md` as content.
 2. `notion-create-database` inline under that page with the `CREATE TABLE` in `schema.sql`, then `notion-update-data-source` with the `ADD COLUMN` lines and `page-layout.json`.
-3. `notion-create-pages` with `as_template: true` for each file in `templates/` (set Title and Entry type to the template name).
+3. `notion-create-pages` with `as_template: true` and `templates/experiment.md` as content (Entry Name "Experiment").
 4. Rename the default view to Timeline and create the others from `views.json`.
 
 The view and page IDs in these files point at the live Notion objects; a rebuild makes new ones.
 
 ### Set in the Notion app, not here
 
-Template defaults for Date ("Today") and Author ("Me") can only be set in the Notion app.
+- A template default of "Today" for Date.
+- Notion AI autofill for Result, if wanted (property settings in the Notion app; the API cannot turn it on).
 
 ## Scripts (`scripts/`)
 

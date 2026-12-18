@@ -1,9 +1,11 @@
 <!-- Lab Notes hub page | teamspace "Lab note" 43a1045f-3817-8198-a0e5-00425f8cedbf | page 43a1045f-3817-8108-9d90-cb3b66f4212f | icon: icons/science_gray -->
 # Lab Notes
 
-One entry per observation, pretest, post-mortem, in-operando run or test result. Click the arrow next to **New** in the database below and pick the template for that kind of note; each one fills in its own sections and sets Entry type.
+One live entry per experiment. Create it when the experiment starts (arrow next to **New**, then the **Experiment** template) and keep updating it until the experiment ends. The page has sections for Pretest, In-operando, Observations, Post-mortem, Test result and Lab notes; tick each one you use in Entry type.
 
-Fill in the fields at the top: Date, Projects (pick one or more), Tags, Status, Priority, Due date and Result (pass, fail, mixed or inconclusive). Put images, files and links in the body under Files, images and links, or attach files in the Attachments field and paste links in Links.
+Name every entry **Project_Date_Code_Keyword**, for example XIAMEN_20261218_20261218A_Brine-recirculation. Date is YYYYMMDD and spaces become hyphens. Fill in Projects, Date, Experiment codes and Keywords first: **Suggested name** then shows the right name, and **Name check** turns green when the name you typed matches those fields.
+
+Status runs Planned, On-going, Paused, Completed or Cancelled. Author fills in by itself with whoever created the entry. Keep Result as a short summary of what was done and found, and add keywords generously so the entry is easy to find later. Put images, files and links in the body under Files, images and links, or attach files in Attachments and paste links in Links.
 
 To export an entry, open it and use the menu at the top right, then Export (PDF, HTML or Markdown). The database exports as CSV, which opens in Excel.
 

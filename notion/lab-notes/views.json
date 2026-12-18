@@ -1,5 +1,5 @@
 {
-  "_note": "Database views, in Notion view DSL. The Timeline view is the database's default view, renamed and set up with notion-update-view; the rest were made with notion-create-view.",
+  "_note": "Database views, in Notion view DSL. Timeline is the database's default view; the rest were made with notion-create-view and updated with notion-update-view.",
   "database_id": "43a1045f381781f1bab2cee9192f7168",
   "data_source_id": "collection://43a1045f-3817-81f2-9991-000b69011cad",
   "views": [
@@ -7,37 +7,37 @@
       "name": "Timeline",
       "type": "table",
       "view_id": "view://43a1045f-3817-810f-97c6-000c6324b053",
-      "configure": "SHOW \"Title\", \"Entry type\", \"Date\", \"Projects\", \"Tags\", \"Status\", \"Priority\", \"Due date\", \"Result\", \"Author\"; SORT BY \"Date\" DESC, \"Created\" DESC; QUICK FILTER \"Projects\", \"Tags\", \"Result\", \"Date\", \"Entry type\", \"Status\", \"Priority\"; WIDTH \"Title\" 320"
+      "configure": "SHOW \"Entry Name\", \"Name check\", \"Entry type\", \"Projects\", \"Date\", \"Keywords\", \"Status\", \"Result\", \"Outcome\", \"Author\", \"Last updated\"; SORT BY \"Date\" DESC, \"Created\" DESC; QUICK FILTER \"Projects\", \"Keywords\", \"Entry type\", \"Status\", \"Author\"; WIDTH \"Entry Name\" 320"
     },
     {
-      "name": "Open items",
+      "name": "Live experiments",
       "type": "table",
       "view_id": "view://43a1045f-3817-81d2-96d1-000ceccdcb84",
-      "configure": "FILTER \"Status\" != \"Done\"; SORT BY \"Due date\" ASC, \"Priority\" ASC; SHOW \"Title\", \"Entry type\", \"Projects\", \"Status\", \"Priority\", \"Due date\", \"Author\""
+      "configure": "FILTER \"Status\" IN (\"Planned\", \"On-going\", \"Paused\"); SORT BY \"Last updated\" DESC; SHOW \"Entry Name\", \"Name check\", \"Status\", \"Entry type\", \"Projects\", \"Priority\", \"Due date\", \"Author\", \"Last updated\""
+    },
+    {
+      "name": "By status",
+      "type": "board",
+      "view_id": "view://43a1045f-3817-8137-b061-000ccb3c17bd",
+      "configure": "GROUP BY \"Status\" BY OPTION ORDER \"Planned\", \"On-going\", \"Paused\", \"Completed\", \"Cancelled\" SHOW EMPTY; SORT BY \"Date\" DESC; SHOW \"Entry Name\", \"Projects\", \"Entry type\", \"Last updated\"; CARD LAYOUT compact"
     },
     {
       "name": "By project",
       "type": "board",
       "view_id": "view://43a1045f-3817-817e-9169-000c3a1f1d30",
-      "configure": "GROUP BY \"Projects\" HIDE EMPTY; SORT BY \"Date\" DESC; SHOW \"Title\", \"Date\", \"Result\", \"Tags\"; CARD LAYOUT compact"
-    },
-    {
-      "name": "By result",
-      "type": "board",
-      "view_id": "view://43a1045f-3817-8137-b061-000ccb3c17bd",
-      "configure": "GROUP BY \"Result\" ORDER \"pass\", \"fail\", \"mixed\", \"inconclusive\", EMPTY; SORT BY \"Date\" DESC; SHOW \"Title\", \"Date\", \"Projects\"; CARD LAYOUT compact"
+      "configure": "GROUP BY \"Projects\" HIDE EMPTY; SORT BY \"Date\" DESC; SHOW \"Entry Name\", \"Status\", \"Date\", \"Keywords\"; CARD LAYOUT compact"
     },
     {
       "name": "Calendar",
       "type": "calendar",
       "view_id": "view://43a1045f-3817-8103-a3fe-000c256fbba6",
-      "configure": "CALENDAR BY \"Date\"; SHOW \"Title\", \"Entry type\", \"Result\""
+      "configure": "CALENDAR BY \"Date\"; SHOW \"Entry Name\", \"Status\""
     },
     {
       "name": "My notes",
       "type": "table",
       "view_id": "view://43a1045f-3817-818f-b72d-000cdda18722",
-      "configure": "FILTER \"Author\" = \"me\"; SORT BY \"Date\" DESC; SHOW \"Title\", \"Date\", \"Projects\", \"Tags\", \"Result\", \"Experiment codes\""
+      "configure": "FILTER \"Author\" = \"me\"; SORT BY \"Date\" DESC; SHOW \"Entry Name\", \"Name check\", \"Status\", \"Projects\", \"Date\", \"Keywords\", \"Result\""
     }
   ]
 }

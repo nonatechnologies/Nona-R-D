@@ -3,7 +3,7 @@
   "main": [
     {
       "type": "title",
-      "pinnedProperties": ["Entry type", "Date", "Projects", "Tags", "Status", "Priority", "Due date", "Result"]
+      "pinnedProperties": ["Name check", "Suggested name", "Entry type", "Projects", "Date", "Experiment codes", "Keywords", "Status", "Author", "Result"]
     },
     { "type": "editor" },
     { "type": "discussions" }
