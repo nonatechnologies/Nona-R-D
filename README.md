@@ -4,7 +4,7 @@ Tools and setup records for Nona R&D lab work.
 
 ## Notion Lab Notes (`notion/lab-notes/`)
 
-A lab note system in the Notion **Lab note** teamspace, first modelled on the Test result entry of the Work Log app. Each experiment is one live entry, created when the experiment starts and updated until it ends, named `Project_Date_Code_Keyword` (Date as YYYYMMDD, spaces as hyphens).
+A lab note system in the Notion **Lab note** teamspace, first modelled on the Test result entry of the Work Log app. Each experiment is one live entry, created when the experiment starts and updated until it ends, named `Project_Date_Code_Keywords` (Date as YYYYMMDD; one or more keywords separated by commas).
 
 - Hub page: https://app.notion.com/p/43a1045f381781089d90cb3b66f4212f
 - Database (Lab Note Entries): https://app.notion.com/p/43a1045f381781f1bab2cee9192f7168
@@ -25,7 +25,7 @@ Entry Name (title), Name check and Suggested name (formulas), Entry type (multi:
 
 ### Name check
 
-`Suggested name` builds `Project_Date_Code_Keyword` from the first selected project, the start date, the first experiment code and the first keyword. `Name check` splits the typed Entry Name on `_` and shows OK in green only when the four parts match a selected project, the Date, one of the Experiment codes and one of the Keywords (not case sensitive); otherwise it says in red which part is wrong.
+`Suggested name` builds `Project_Date_Code_Keywords` from the first selected project, the start date, the first experiment code and all keywords in TitleCase, joined by commas. `Name check` splits the typed Entry Name on `_` and shows OK in green only when the project matches a selected project, the date matches Date, the code is one of the Experiment codes, and every comma separated keyword is ticked in Keywords. Capitals, spaces, hyphens and a trailing s are ignored. Otherwise it says in red which part is wrong, or lists the keywords that are not ticked.
 
 ### Rebuilding
 
