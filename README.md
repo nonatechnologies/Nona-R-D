@@ -43,6 +43,10 @@ The view and page IDs in these files point at the live Notion objects; a rebuild
 - Experiment as the default template for new entries, and a template default of "Today" for Date.
 - Notion AI autofill for Result, if wanted (property settings in the Notion app; the API cannot turn it on).
 
+## Work Log to Notion sync (`worklog-sync/`)
+
+Copies lab notes from the Work Log app into the matching Notion experiment entry, by project and experiment code. See `worklog-sync/README.md`.
+
 ## Scripts (`scripts/`)
 
 - `survey-worklog.sh`: read only commands used to study the Work Log app's entry format before building the Notion page.
