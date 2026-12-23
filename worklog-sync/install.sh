@@ -25,7 +25,7 @@ cp "$HERE/worklog_notion_sync.py" "$APP/"
 if [ "${1:-}" = "--files" ]; then echo "Files copied. The schedule was not started."; exit 0; fi
 
 if ! security find-generic-password -s "Work Log Notion sync" >/dev/null 2>&1; then
-  echo "No Notion token in the Keychain yet. See README.md, step 2."
+  echo "No Notion token in the Keychain yet. See README.md, \"Setup: background job\"."
   exit 1
 fi
 
